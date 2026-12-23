@@ -1,0 +1,557 @@
+import React from "react";
+import yogaImg from "../assets/exercises/yoga-stretch.jpg";
+import hiitImg from "../assets/exercises/hiit-express.jpg";
+import curlImg from "../assets/exercises/curl.jpg";
+import plankImg from "../assets/exercises/plank.jpg";
+import rowImg from "../assets/exercises/row.jpg";
+
+const generatedImages = {
+  "Yoga Stretch": yogaImg,
+  "HIIT Express": hiitImg,
+  Curl: curlImg,
+  Plank: plankImg,
+  Row: rowImg,
+};
+
+const palettes = {
+  "Yoga Stretch": { bg: "#efedfb", bgDark: "#25203d", accent: "#7c3aed" },
+  "HIIT Express": { bg: "#e7fbbd", bgDark: "#1f2e1c", accent: "#65a30d" },
+  Squat: { bg: "#fff1b8", bgDark: "#312816", accent: "#d97706" },
+  "Push-up": { bg: "#f7dbeb", bgDark: "#321f2e", accent: "#db2777" },
+  Curl: { bg: "#dff3ff", bgDark: "#192938", accent: "#0284c7" },
+  Plank: { bg: "#dcfce7", bgDark: "#192d22", accent: "#059669" },
+  Running: { bg: "#ffe8d6", bgDark: "#322219", accent: "#ea580c" },
+  Row: { bg: "#deddf1", bgDark: "#222139", accent: "#4f46e5" },
+};
+
+function YogaArt() {
+  return (
+    <g>
+      <circle cx="110" cy="68" r="46" fill="#d9d1fa" opacity="0.55" />
+      {/* Mat */}
+      <rect x="34" y="138" width="152" height="10" rx="5" fill="#9b7bf7" />
+      <ellipse cx="110" cy="148" rx="70" ry="4" fill="#6f47d6" opacity="0.18" />
+      {/* Legs seated cross-legged / butterfly */}
+      <path d="M90 128 C72 128 62 138 78 140 L108 139" fill="#312e81" />
+      <path d="M130 128 C148 128 158 138 142 140 L112 139" fill="#4338ca" />
+      {/* Torso side bend */}
+      <path d="M96 128 C98 106 108 88 122 80 L132 90 C122 104 118 118 118 128 Z" fill="#7c3aed" />
+      {/* Supporting arm */}
+      <path d="M100 102 C88 112 78 124 72 136" stroke="#f7b99b" strokeWidth="9" strokeLinecap="round" fill="none" />
+      {/* Overhead stretching arm */}
+      <path d="M126 84 C138 66 126 42 100 36" stroke="#f7b99b" strokeWidth="9" strokeLinecap="round" fill="none" />
+      {/* Head */}
+      <circle cx="122" cy="66" r="13" fill="#f7b99b" />
+      <path d="M110 64 C110 53 128 50 134 61 C134 61 124 57 110 64 Z" fill="#2d1e4a" />
+      <circle cx="132" cy="52" r="5" fill="#2d1e4a" />
+      <path d="M118 69 Q121 72 124 69" stroke="#2d1e4a" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      {/* Sparkles */}
+      <circle cx="62" cy="56" r="3" fill="#a78bfa" />
+      <circle cx="164" cy="62" r="2.5" fill="#f472b6" />
+      <path d="M158 40 l2.5 5 5 2.5 -5 2.5 -2.5 5 -2.5 -5 -5 -2.5 5 -2.5z" fill="#7c3aed" opacity="0.55" />
+    </g>
+  );
+}
+
+function HiitArt() {
+  return (
+    <g>
+      <circle cx="110" cy="76" r="46" fill="#d2f28f" opacity="0.6" />
+      {/* Ground shadow */}
+      <ellipse cx="110" cy="144" rx="34" ry="5" fill="#4d7c0f" opacity="0.2" />
+      {/* Motion arcs */}
+      <path d="M52 72 Q46 50 62 34" stroke="#65a30d" strokeWidth="2.5" strokeDasharray="4 4" strokeLinecap="round" fill="none" opacity="0.7" />
+      <path d="M168 72 Q174 50 158 34" stroke="#65a30d" strokeWidth="2.5" strokeDasharray="4 4" strokeLinecap="round" fill="none" opacity="0.7" />
+      {/* Legs jumping wide */}
+      <path d="M102 98 L76 130 L68 134" stroke="#1f2937" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M118 98 L144 130 L152 134" stroke="#1f2937" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {/* Sneakers */}
+      <ellipse cx="66" cy="135" rx="9" ry="5" fill="#7c3aed" />
+      <ellipse cx="154" cy="135" rx="9" ry="5" fill="#7c3aed" />
+      {/* Raised arms */}
+      <path d="M98 68 L64 40" stroke="#f7b99b" strokeWidth="9" strokeLinecap="round" />
+      <path d="M122 68 L156 40" stroke="#f7b99b" strokeWidth="9" strokeLinecap="round" />
+      {/* Torso */}
+      <rect x="96" y="64" width="28" height="38" rx="12" fill="#7c3aed" />
+      <rect x="96" y="88" width="28" height="14" rx="6" fill="#1f2937" />
+      {/* Head */}
+      <circle cx="110" cy="46" r="13" fill="#f7b99b" />
+      <path d="M97 44 C98 31 122 31 123 44 C118 39 102 39 97 44 Z" fill="#1f2937" />
+      <circle cx="106" cy="46" r="1.4" fill="#1f2937" />
+      <circle cx="114" cy="46" r="1.4" fill="#1f2937" />
+      <path d="M106 52 Q110 55 114 52" stroke="#1f2937" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      {/* Energy sparks */}
+      <path d="M110 18 L110 26 M96 22 L100 28 M124 22 L120 28" stroke="#65a30d" strokeWidth="2.5" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function SquatArt() {
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {/* Ground shadow */}
+      <ellipse cx="110" cy="147" rx="46" ry="5.5" fill="#d9c27a" opacity="0.55" />
+
+      {/* Back arm (reaching forward for balance) */}
+      <path
+        d="M114 68 C130 69 144 68 156 66 C160 65.5 162 67 161 69 C160 71 157 72 154 72 C142 74 128 75 113 75 Z"
+        fill="#f1b493"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Back hand fingers */}
+      <path
+        d="M156 66 C161 64 166 65 165 68 C164 70 158 72 154 71"
+        fill="#f1b493"
+        stroke="#2f2440"
+        strokeWidth="1.7"
+      />
+
+      {/* Back leg */}
+      <path
+        d="M89 96 C103 95 118 98 128 103 C131 105 131 109 129 115 L124 137 L113 136 L116 112 C104 109 92 108 86 105 Z"
+        fill="#273248"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Back sock & shoe */}
+      <path d="M114 132 L125 133 L124 140 L114 139 Z" fill="#f3f4f6" stroke="#2f2440" strokeWidth="1.6" />
+      <path
+        d="M112 138 L128 139 C134 140 137 142 136 146 L111 146 C109 144 110 140 112 138 Z"
+        fill="#0d9488"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      <path d="M111 144 L136 144" stroke="#ffffff" strokeWidth="2.1" />
+
+      {/* Front leg (thigh + calf) */}
+      <path
+        d="M80 94 C98 92 117 97 126 104 C130 107 130 112 127 119 L121 138 L108 137 L112 114 C98 112 85 110 78 104 C74 101 75 95 80 94 Z"
+        fill="#334155"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      {/* Shorts fold highlight */}
+      <path d="M84 99 C96 99 109 102 119 107" stroke="#475569" strokeWidth="1.8" fill="none" />
+      {/* Front sock & sneaker */}
+      <path d="M109 133 L121 134 L120 140 L108 139 Z" fill="#ffffff" stroke="#2f2440" strokeWidth="1.7" />
+      <path
+        d="M107 139 L124 139 C132 140 136 143 135 147 L106 147 C104 145 105 141 107 139 Z"
+        fill="#14b8a6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      <path d="M106 145 L135 145" stroke="#ffffff" strokeWidth="2.2" />
+      <path d="M118 140 L122 142 M122 140 L126 142" stroke="#ffffff" strokeWidth="1.4" />
+
+      {/* Torso (purple athletic tee, hinged forward) */}
+      <path
+        d="M93 58 C101 56 112 58 118 64 L104 99 C95 101 84 100 77 95 L88 64 C89 61 91 59 93 58 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      {/* Shirt shadow side */}
+      <path
+        d="M92 60 L82 95 C80 95 78 95 77 95 L88 64 Z"
+        fill="#7c3aed"
+        opacity="0.7"
+      />
+      {/* Neckline */}
+      <path d="M97 58 C102 64 109 64 113 60" stroke="#2f2440" strokeWidth="1.8" fill="none" />
+      {/* Shirt crease */}
+      <path d="M89 80 Q97 82 104 79" stroke="#6d28d9" strokeWidth="1.4" fill="none" opacity="0.6" />
+
+      {/* Neck */}
+      <path
+        d="M102 52 L100 59 C104 62 110 62 113 59 L111 52 Z"
+        fill="#f7c4a5"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+
+      {/* Head */}
+      <circle cx="110" cy="41" r="14.5" fill="#fbd0b6" stroke="#2f2440" strokeWidth="2" />
+      {/* Soft cheek blush */}
+      <ellipse cx="114" cy="45" rx="3.2" ry="1.8" fill="#f49d9d" opacity="0.45" />
+      {/* Ear */}
+      <path
+        d="M96.5 40 C93.5 40 93.5 46 97 46"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      {/* Hair (clean dark styled hair + ponytail) */}
+      <path
+        d="M95 40 C92 27 104 20 116 24 C123 26 126 32 124 37 C120 33 113 31 106 33 C103 34 100 38 99 42 Z"
+        fill="#3a2f4d"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      {/* Hair highlight */}
+      <path d="M102 27 Q110 24 117 28" stroke="#5b4d73" strokeWidth="2" fill="none" opacity="0.7" />
+      {/* Hair tie / ponytail */}
+      <path
+        d="M95 36 C86 35 81 42 84 50 C88 47 91 45 96 42 Z"
+        fill="#3a2f4d"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      <circle cx="94" cy="39" r="2.6" fill="#7c3aed" stroke="#2f2440" strokeWidth="1.3" />
+      {/* Facial features */}
+      <path d="M113 36 Q117 34.5 120 36" stroke="#2f2440" strokeWidth="1.6" fill="none" />
+      <circle cx="117" cy="40.5" r="1.6" fill="#2f2440" />
+      <path d="M121 43 L122.5 45 L120.5 45.5" stroke="#c98d70" strokeWidth="1.4" fill="none" />
+      <path d="M114 48.5 Q118 51.5 121.5 48.5" stroke="#2f2440" strokeWidth="1.6" fill="none" />
+
+      {/* Front shoulder sleeve */}
+      <path
+        d="M96 63 C101 59 109 61 112 66 L108 75 L95 72 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Front arm extended straight forward */}
+      <path
+        d="M106 67 L146 69 C150 69.2 152 72 151 74 C150 76 147 76.8 144 76.8 L104 74.5 Z"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Front hand */}
+      <path
+        d="M145 69 C150 66.5 156 67.5 157 70.5 C158 73 155 76 149 76.5 L144 76"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      <path d="M150 71 L156 71 M150 73.5 L155 73.5" stroke="#c98d70" strokeWidth="1.2" />
+    </g>
+  );
+}
+
+function PushupArt() {
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {/* Yoga mat / floor */}
+      <rect
+        x="24"
+        y="128"
+        width="172"
+        height="10"
+        rx="5"
+        fill="#f0a8cf"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      <ellipse cx="110" cy="139" rx="76" ry="3.5" fill="#b45a8a" opacity="0.22" />
+
+      {/* Back arm */}
+      <path
+        d="M145 86 L151 124 C151 126 154 128 159 128 L161 125 L154 122 L151 86 Z"
+        fill="#f0b291"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+
+      {/* Back leg */}
+      <path
+        d="M48 119 L92 100 L96 111 L52 126 Z"
+        fill="#273248"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+
+      {/* Front leg */}
+      <path
+        d="M44 121 L94 98 L99 110 L49 127 Z"
+        fill="#334155"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      {/* Highlight on leg */}
+      <path d="M54 120 L89 104" stroke="#475569" strokeWidth="1.6" fill="none" />
+
+      {/* Sock & Sneaker */}
+      <path
+        d="M40 116 C43 114 48 116 49 121 L47 128 L37 128 C35 124 37 118 40 116 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      <path d="M37 126 L47 126" stroke="#ffffff" strokeWidth="2.1" />
+      <path d="M40 120 L43 122" stroke="#ffffff" strokeWidth="1.4" />
+
+      {/* Torso (straight plank line in push-up top position) */}
+      <path
+        d="M88 97 L142 74 C149 71 154 76 152 84 L148 92 L95 113 C90 114 86 108 88 97 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      {/* Torso shadow */}
+      <path
+        d="M93 108 L148 86 L147 92 L95 113 Z"
+        fill="#7c3aed"
+        opacity="0.7"
+      />
+      {/* Shirt fold */}
+      <path d="M108 93 Q111 98 110 104" stroke="#6d28d9" strokeWidth="1.4" fill="none" opacity="0.6" />
+
+      {/* Neck */}
+      <path
+        d="M148 75 L156 72 L159 81 L151 84 Z"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+
+      {/* Head (neutral spine looking down at mat) */}
+      <circle cx="166" cy="79" r="13.5" fill="#fbd0b6" stroke="#2f2440" strokeWidth="2" />
+      {/* Cheek blush */}
+      <ellipse cx="169" cy="84" rx="2.8" ry="1.6" fill="#f49d9d" opacity="0.45" />
+      {/* Ear */}
+      <path
+        d="M159 71 C157 68 152 70 155 75"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.7"
+      />
+      {/* Hair */}
+      <path
+        d="M155 72 C156 62 172 60 178 70 C181 74 180 79 178 82 C175 76 168 72 155 72 Z"
+        fill="#3a2f4d"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      <path d="M162 66 Q169 65 174 70" stroke="#5b4d73" strokeWidth="1.8" fill="none" opacity="0.7" />
+      {/* Eye & determined brow & smile */}
+      <path d="M170 79 Q174 79 176 80" stroke="#2f2440" strokeWidth="1.5" fill="none" />
+      <circle cx="172" cy="82.5" r="1.5" fill="#2f2440" />
+      <path d="M168 88 Q172 90 174 87.5" stroke="#2f2440" strokeWidth="1.5" fill="none" />
+
+      {/* Front shoulder sleeve */}
+      <path
+        d="M136 78 C141 73 149 74 150 81 L148 91 L136 88 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Front arm supporting body */}
+      <path
+        d="M139 87 L142 124 L152 124 L147 87 Z"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Flat palm / hand on mat */}
+      <path
+        d="M141 123 L156 123 C159 123.5 161 126 159 128 L140 128 C138 127 139 124 141 123 Z"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      <path d="M151 125 L157 125" stroke="#c98d70" strokeWidth="1.2" />
+
+      {/* Subtle motion arrow above back */}
+      <path
+        d="M116 48 L116 64 M110 58 L116 64 L122 58"
+        stroke="#db2777"
+        strokeWidth="2.4"
+        opacity="0.65"
+        fill="none"
+      />
+    </g>
+  );
+}
+
+function RunningArt() {
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {/* Ground shadow */}
+      <ellipse cx="110" cy="147" rx="48" ry="5" fill="#e5b899" opacity="0.55" />
+
+      {/* Clean speed lines */}
+      <path d="M28 62 L54 62 M20 77 L48 77 M34 92 L58 92" stroke="#ea580c" strokeWidth="2.5" opacity="0.45" fill="none" />
+
+      {/* Back arm */}
+      <path
+        d="M106 67 L89 79 L78 68 C75 65 71 69 74 73 L87 86 C89 88 92 88 95 86 L112 73 Z"
+        fill="#f0b291"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+
+      {/* Back leg (trailing) */}
+      <path
+        d="M95 96 L79 112 L62 103 L58 112 L79 124 C83 126 86 124 89 121 L107 104 Z"
+        fill="#273248"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Back shoe */}
+      <path
+        d="M54 98 C58 96 63 99 63 105 L58 114 L50 111 C49 106 51 101 54 98 Z"
+        fill="#ea580c"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      <path d="M51 110 L58 113" stroke="#ffffff" strokeWidth="2" />
+
+      {/* Front leg (driving forward) */}
+      <path
+        d="M102 96 L126 111 C130 113 131 117 130 121 L126 138 L114 137 L118 119 L95 106 Z"
+        fill="#334155"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      <path d="M104 102 L120 112" stroke="#475569" strokeWidth="1.8" fill="none" />
+      {/* Front sock & sneaker */}
+      <path d="M115 133 L126 134 L125 140 L114 139 Z" fill="#ffffff" stroke="#2f2440" strokeWidth="1.7" />
+      <path
+        d="M112 138 L131 139 C137 140 140 143 139 147 L111 147 C109 144 110 140 112 138 Z"
+        fill="#f97316"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      <path d="M111 145 L139 145" stroke="#ffffff" strokeWidth="2.1" />
+      <path d="M123 140 L127 142 M127 140 L131 142" stroke="#ffffff" strokeWidth="1.4" />
+
+      {/* Torso (purple athletic tee leaning forward) */}
+      <path
+        d="M108 58 C117 57 126 60 129 67 L117 101 C107 103 97 100 92 94 L102 64 C103 60 105 58 108 58 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      {/* Shirt shadow */}
+      <path d="M104 61 L96 95 L92 94 L102 64 Z" fill="#7c3aed" opacity="0.7" />
+      {/* Neckline */}
+      <path d="M111 58 C116 63 122 63 126 60" stroke="#2f2440" strokeWidth="1.8" fill="none" />
+      {/* Shirt crease */}
+      <path d="M103 80 Q111 83 118 81" stroke="#6d28d9" strokeWidth="1.4" fill="none" opacity="0.6" />
+
+      {/* Neck */}
+      <path
+        d="M115 52 L114 59 C117 62 123 62 126 59 L125 51 Z"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+
+      {/* Head */}
+      <circle cx="123" cy="40" r="14" fill="#fbd0b6" stroke="#2f2440" strokeWidth="2" />
+      {/* Cheek blush */}
+      <ellipse cx="127" cy="44.5" rx="3" ry="1.8" fill="#f49d9d" opacity="0.45" />
+      {/* Ear */}
+      <path
+        d="M110 39 C107 39 107 45 110.5 45"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      {/* Hair */}
+      <path
+        d="M109 39 C106 26 118 19 130 23 C136 25 139 30 137 36 C133 32 125 30 119 32 C115 33 113 37 112 41 Z"
+        fill="#3a2f4d"
+        stroke="#2f2440"
+        strokeWidth="2"
+      />
+      <path d="M116 26 Q124 24 131 28" stroke="#5b4d73" strokeWidth="1.9" fill="none" opacity="0.7" />
+      {/* Flowing running hair */}
+      <path
+        d="M109 35 C101 33 97 38 99 44 C103 42 106 40 110 39 Z"
+        fill="#3a2f4d"
+        stroke="#2f2440"
+        strokeWidth="1.8"
+      />
+      {/* Face */}
+      <path d="M126 35 Q130 33.5 133 35" stroke="#2f2440" strokeWidth="1.6" fill="none" />
+      <circle cx="130" cy="39.5" r="1.6" fill="#2f2440" />
+      <path d="M134 42 L135.5 44 L133.5 44.5" stroke="#c98d70" strokeWidth="1.4" fill="none" />
+      <path d="M127 47.5 Q131 50.5 134.5 47.5" stroke="#2f2440" strokeWidth="1.6" fill="none" />
+
+      {/* Front sleeve */}
+      <path
+        d="M115 62 C121 59 128 62 130 68 L124 77 L113 73 Z"
+        fill="#8b5cf6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Front arm swinging forward */}
+      <path
+        d="M121 71 L136 86 C138 88 141 88 143 85 L153 71 C155 68 152 64 148 66 L138 77 L128 67 Z"
+        fill="#fbd0b6"
+        stroke="#2f2440"
+        strokeWidth="1.9"
+      />
+      {/* Front hand */}
+      <circle cx="151" cy="67" r="4.2" fill="#fbd0b6" stroke="#2f2440" strokeWidth="1.7" />
+    </g>
+  );
+}
+
+function RowArt() {
+  return (
+    <g>
+      <circle cx="110" cy="74" r="46" fill="#c7c6eb" opacity="0.6" />
+      <ellipse cx="106" cy="144" rx="40" ry="5" fill="#3730a3" opacity="0.18" />
+      {/* Legs hinged */}
+      <path d="M94 96 L84 138" stroke="#1e293b" strokeWidth="11" strokeLinecap="round" />
+      <path d="M104 98 L98 138" stroke="#334155" strokeWidth="10" strokeLinecap="round" />
+      <rect x="78" y="135" width="20" height="8" rx="4" fill="#7c3aed" />
+      <rect x="92" y="135" width="20" height="8" rx="4" fill="#4f46e5" />
+      {/* Hinged torso */}
+      <path d="M88 94 L126 68 L136 82 L98 108 Z" fill="#7c3aed" />
+      {/* Pulling arm bent back */}
+      <path d="M124 78 L108 62 L114 92" stroke="#f7b99b" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {/* Dumbbell */}
+      <rect x="104" y="96" width="22" height="5" rx="2.5" fill="#334155" />
+      <rect x="102" y="91" width="6" height="15" rx="3" fill="#4f46e5" />
+      <rect x="122" y="91" width="6" height="15" rx="3" fill="#4f46e5" />
+      {/* Head */}
+      <circle cx="142" cy="64" r="12.5" fill="#f7b99b" />
+      <path d="M130 60 C134 50 150 51 154 62 C146 57 137 57 130 60 Z" fill="#1e293b" />
+      <circle cx="147" cy="65" r="1.4" fill="#1e293b" />
+      {/* Pull-up arrows */}
+      <path d="M150 116 L150 92 M144 98 L150 92 L156 98" stroke="#4f46e5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.65" />
+    </g>
+  );
+}
+
+const artworkMap = {
+  "Yoga Stretch": YogaArt,
+  "HIIT Express": HiitArt,
+  Squat: SquatArt,
+  "Push-up": PushupArt,
+  Running: RunningArt,
+};
+
+export default function ExerciseArtwork({ name }) {
+  const Art = artworkMap[name] || YogaArt;
+  const pal = palettes[name] || palettes["Yoga Stretch"];
+  const imgSrc = generatedImages[name];
+
+  return (
+    <div
+      className="ex-art"
+      style={{
+        "--ex-bg": pal.bg,
+        "--ex-bg-dark": pal.bgDark,
+        "--ex-accent": pal.accent,
+      }}
+    >
+      {imgSrc ? (
+        <img src={imgSrc} alt={`${name} cartoon illustration`} loading="lazy" />
+      ) : (
+        <svg
+          viewBox="0 0 220 160"
+          role="img"
+          aria-label={`${name} cartoon illustration`}
+        >
+          <Art />
+        </svg>
+      )}
+    </div>
+  );
+}
