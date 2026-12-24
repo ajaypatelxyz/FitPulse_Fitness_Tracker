@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Activity,
   Clock,
@@ -16,6 +16,8 @@ const fmt = (s) => new Date(1000 * Math.max(0, s)).toISOString().slice(11, 19);
 export default function WorkoutTimer() {
   const { start, S, elapsed, A, limit, L, add, sec, plans, list } = useFitness();
 
+  const [noTransition, setNoTransition] = useState(false);
+
   const running = !!start;
   const total = limit || 0;
   const remaining = Math.max(0, total - sec);
@@ -31,8 +33,12 @@ export default function WorkoutTimer() {
     S(running ? 0 : Date.now());
   };
   const reset = () => {
+    setNoTransition(true);
     S(0);
     A(0);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setNoTransition(false));
+    });
   };
   const logSession = () => {
     S(0);
@@ -60,7 +66,11 @@ export default function WorkoutTimer() {
               cx="110"
               cy="110"
               r="100"
-              style={{ strokeDasharray: 628, strokeDashoffset: 628 * (1 - pct) }}
+              style={{
+                strokeDasharray: 628,
+                strokeDashoffset: 628 * (1 - pct),
+                transition: noTransition ? "none" : undefined,
+              }}
             />
           </svg>
           <div className="timer-readout">
@@ -84,6 +94,10 @@ export default function WorkoutTimer() {
                 if (!running) {
                   L(v);
                   A(0);
+                  setNoTransition(true);
+                  requestAnimationFrame(() => {
+                    requestAnimationFrame(() => setNoTransition(false));
+                  });
                 }
               }}
             >
