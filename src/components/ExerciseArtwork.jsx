@@ -1,27 +1,88 @@
 import React from "react";
-import yogaImg from "../assets/exercises/yoga-stretch.jpg";
-import hiitImg from "../assets/exercises/hiit-express.jpg";
-import curlImg from "../assets/exercises/curl.jpg";
+import yogaImg  from "../assets/exercises/yoga-stretch.jpg";
+import hiitImg  from "../assets/exercises/hiit-express.jpg";
+import curlImg  from "../assets/exercises/curl.jpg";
 import plankImg from "../assets/exercises/plank.jpg";
-import rowImg from "../assets/exercises/row.jpg";
+import rowImg   from "../assets/exercises/row.jpg";
+import deadliftImg from "../assets/exercises/deadlift.png";
 
 const generatedImages = {
   "Yoga Stretch": yogaImg,
   "HIIT Express": hiitImg,
-  Curl: curlImg,
-  Plank: plankImg,
-  Row: rowImg,
+  Curl:           curlImg,
+  Plank:          plankImg,
+  Row:            rowImg,
+  Deadlift:       deadliftImg,
 };
 
 const palettes = {
-  "Yoga Stretch": { bg: "#efedfb", bgDark: "#25203d", accent: "#7c3aed" },
-  "HIIT Express": { bg: "#e7fbbd", bgDark: "#1f2e1c", accent: "#65a30d" },
-  Squat: { bg: "#fff1b8", bgDark: "#312816", accent: "#d97706" },
-  "Push-up": { bg: "#f7dbeb", bgDark: "#321f2e", accent: "#db2777" },
-  Curl: { bg: "#dff3ff", bgDark: "#192938", accent: "#0284c7" },
-  Plank: { bg: "#dcfce7", bgDark: "#192d22", accent: "#059669" },
-  Running: { bg: "#ffe8d6", bgDark: "#322219", accent: "#ea580c" },
-  Row: { bg: "#deddf1", bgDark: "#222139", accent: "#4f46e5" },
+  /* ── Original 8 ── */
+  "Yoga Stretch":           { bg: "#efedfb", bgDark: "#25203d", accent: "#7c3aed" },
+  "HIIT Express":           { bg: "#e7fbbd", bgDark: "#1f2e1c", accent: "#65a30d" },
+  Squat:                    { bg: "#fff1b8", bgDark: "#312816", accent: "#d97706" },
+  "Push-up":                { bg: "#f7dbeb", bgDark: "#321f2e", accent: "#db2777" },
+  Curl:                     { bg: "#dff3ff", bgDark: "#192938", accent: "#0284c7" },
+  Plank:                    { bg: "#dcfce7", bgDark: "#192d22", accent: "#059669" },
+  Running:                  { bg: "#ffe8d6", bgDark: "#322219", accent: "#ea580c" },
+  Row:                      { bg: "#deddf1", bgDark: "#222139", accent: "#4f46e5" },
+
+  /* ── Strength ── */
+  Deadlift:                 { bg: "#fef2f2", bgDark: "#2a1010", accent: "#ef4444" },
+  "Bench Press":            { bg: "#ffe8d6", bgDark: "#2a1a10", accent: "#f97316" },
+  "Overhead Press":         { bg: "#e0f2fe", bgDark: "#0c1f2e", accent: "#0ea5e9" },
+  Lunge:                    { bg: "#f0fdf4", bgDark: "#0a1f12", accent: "#22c55e" },
+  "Tricep Dip":             { bg: "#fdf4ff", bgDark: "#2d1a35", accent: "#a855f7" },
+  "Lat Pulldown":           { bg: "#eef2ff", bgDark: "#1a1f3a", accent: "#6366f1" },
+  "Leg Press":              { bg: "#fef9c3", bgDark: "#2a2210", accent: "#eab308" },
+  "Cable Fly":              { bg: "#fce7f3", bgDark: "#2a1020", accent: "#ec4899" },
+  "Incline Dumbbell Press": { bg: "#fff7ed", bgDark: "#2a1a08", accent: "#fb923c" },
+  "Bulgarian Split Squat":  { bg: "#f0fdfa", bgDark: "#0a2420", accent: "#14b8a6" },
+  "Romanian Deadlift":      { bg: "#fef2f2", bgDark: "#2a0a0a", accent: "#dc2626" },
+  "Hip Thrust":             { bg: "#fdf4ff", bgDark: "#2a1030", accent: "#c026d3" },
+  "Face Pull":              { bg: "#ecfeff", bgDark: "#0a2228", accent: "#06b6d4" },
+  "Skull Crusher":          { bg: "#fff1f2", bgDark: "#2a0a10", accent: "#f43f5e" },
+
+  /* ── Cardio ── */
+  "Jump Rope":              { bg: "#ecfdf5", bgDark: "#0a2010", accent: "#10b981" },
+  Cycling:                  { bg: "#eff6ff", bgDark: "#0a1428", accent: "#3b82f6" },
+  Swimming:                 { bg: "#e0f2fe", bgDark: "#091c2c", accent: "#0369a1" },
+  "Rowing Machine":         { bg: "#eef2ff", bgDark: "#141828", accent: "#4f46e5" },
+  "Stair Climber":          { bg: "#fff7ed", bgDark: "#201408", accent: "#d97706" },
+  "Box Jump":               { bg: "#fce7f3", bgDark: "#280c1c", accent: "#db2777" },
+  Burpee:                   { bg: "#fef2f2", bgDark: "#280808", accent: "#ef4444" },
+  "Mountain Climber":       { bg: "#dcfce7", bgDark: "#0a200e", accent: "#16a34a" },
+  "Battle Ropes":           { bg: "#fff7ed", bgDark: "#231408", accent: "#ea580c" },
+  "Sprint Intervals":       { bg: "#fef9c3", bgDark: "#201e08", accent: "#ca8a04" },
+
+  /* ── Core ── */
+  Crunch:                   { bg: "#e0f2fe", bgDark: "#0a1c2c", accent: "#0284c7" },
+  "Leg Raise":              { bg: "#f0fdf4", bgDark: "#0a1c10", accent: "#15803d" },
+  "Russian Twist":          { bg: "#fdf4ff", bgDark: "#1e0e28", accent: "#9333ea" },
+  "Ab Wheel Rollout":       { bg: "#fef2f2", bgDark: "#1e0808", accent: "#b91c1c" },
+  "Hollow Hold":            { bg: "#ecfeff", bgDark: "#081c20", accent: "#0e7490" },
+  "Bicycle Crunch":         { bg: "#fffbeb", bgDark: "#1c1808", accent: "#b45309" },
+  "Side Plank":             { bg: "#f0fdfa", bgDark: "#081c18", accent: "#0f766e" },
+  "Dragon Flag":            { bg: "#fef2f2", bgDark: "#200808", accent: "#dc2626" },
+
+  /* ── Flexibility & Recovery ── */
+  "Foam Rolling":           { bg: "#f5f3ff", bgDark: "#1a1428", accent: "#7c3aed" },
+  "Hip Flexor Stretch":     { bg: "#ecfdf5", bgDark: "#081c10", accent: "#059669" },
+  "Pigeon Pose":            { bg: "#fdf4ff", bgDark: "#1c1028", accent: "#a855f7" },
+  "Child's Pose":           { bg: "#eef2ff", bgDark: "#10142a", accent: "#4f46e5" },
+  "Downward Dog":           { bg: "#f0fdf4", bgDark: "#0a1c0e", accent: "#16a34a" },
+  "Cat-Cow Stretch":        { bg: "#fffbeb", bgDark: "#1a1608", accent: "#d97706" },
+  "Seated Hamstring Stretch":{ bg:"#e0f2fe", bgDark: "#091820", accent: "#0369a1" },
+  "Thoracic Rotation":      { bg: "#fce7f3", bgDark: "#200c18", accent: "#be185d" },
+
+  /* ── Balance & Functional ── */
+  "Single-Leg Deadlift":    { bg: "#fef9c3", bgDark: "#1c1808", accent: "#a16207" },
+  "Bosu Ball Squat":        { bg: "#ecfeff", bgDark: "#081820", accent: "#0891b2" },
+  "Turkish Get-Up":         { bg: "#fef2f2", bgDark: "#200c0c", accent: "#dc2626" },
+  "Kettlebell Swing":       { bg: "#fff7ed", bgDark: "#201208", accent: "#ea580c" },
+  "Bear Crawl":             { bg: "#f0fdf4", bgDark: "#081808", accent: "#15803d" },
+  "Farmers Walk":           { bg: "#eef2ff", bgDark: "#10142a", accent: "#4338ca" },
+  "Wall Sit":               { bg: "#f5f3ff", bgDark: "#16122a", accent: "#6d28d9" },
+  "Broad Jump":             { bg: "#fffbeb", bgDark: "#1c1808", accent: "#b45309" },
 };
 
 function YogaArt() {
@@ -519,37 +580,215 @@ function RowArt() {
   );
 }
 
+/* ── Generic fallback artworks by category ──────────── */
+function StrengthArt({ accent = "#6366f1" }) {
+  return (
+    <g>
+      <circle cx="110" cy="80" r="48" fill={accent} opacity="0.1" />
+      {/* Barbell */}
+      <rect x="50" y="88" width="120" height="10" rx="5" fill="#334155" />
+      {/* Left plates */}
+      <rect x="48" y="72" width="14" height="42" rx="6" fill={accent} />
+      <rect x="58" y="76" width="10" height="34" rx="5" fill={accent} opacity="0.7" />
+      {/* Right plates */}
+      <rect x="158" y="72" width="14" height="42" rx="6" fill={accent} />
+      <rect x="152" y="76" width="10" height="34" rx="5" fill={accent} opacity="0.7" />
+      {/* Collar rings */}
+      <rect x="68" y="84" width="8" height="18" rx="4" fill="#94a3b8" />
+      <rect x="144" y="84" width="8" height="18" rx="4" fill="#94a3b8" />
+      {/* Hands grip */}
+      <ellipse cx="85" cy="93" rx="8" ry="6" fill="#fbd0b6" />
+      <ellipse cx="135" cy="93" rx="8" ry="6" fill="#fbd0b6" />
+      {/* Person torso simplified */}
+      <rect x="98" y="52" width="24" height="38" rx="12" fill={accent} opacity="0.8" />
+      <circle cx="110" cy="40" r="13" fill="#fbd0b6" />
+      <path d="M97 38 C100 27 120 27 123 38 C116 33 104 33 97 38 Z" fill="#2d1e4a" />
+    </g>
+  );
+}
+
+function CardioArt({ accent = "#ef4444" }) {
+  return (
+    <g>
+      <circle cx="110" cy="80" r="48" fill={accent} opacity="0.1" />
+      {/* Heart rate line */}
+      <polyline
+        points="30,90 55,90 65,60 75,118 88,70 100,100 112,50 124,110 136,80 155,80 170,80"
+        fill="none"
+        stroke={accent}
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.85"
+      />
+      {/* Person running */}
+      <circle cx="110" cy="32" r="11" fill="#fbd0b6" />
+      <path d="M99 30 C101 21 119 21 121 30 C115 26 105 26 99 30 Z" fill="#2d1e4a" />
+      <rect x="102" y="42" width="16" height="26" rx="8" fill={accent} opacity="0.9" />
+      {/* Legs stride */}
+      <path d="M106 66 L96 100 M114 66 L126 100" stroke="#334155" strokeWidth="8" strokeLinecap="round" />
+      {/* Arms swing */}
+      <path d="M104 50 L84 66 M116 50 L136 66" stroke="#fbd0b6" strokeWidth="7" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function CoreArt({ accent = "#0ea5e9" }) {
+  return (
+    <g>
+      <circle cx="110" cy="80" r="48" fill={accent} opacity="0.1" />
+      {/* Mat */}
+      <rect x="30" y="130" width="160" height="10" rx="5" fill={accent} opacity="0.3" />
+      {/* Plank body */}
+      <rect x="50" y="108" width="120" height="22" rx="11" fill={accent} opacity="0.75" />
+      {/* Arms */}
+      <rect x="50" y="118" width="18" height="22" rx="9" fill="#fbd0b6" />
+      {/* Head */}
+      <circle cx="167" cy="104" r="13" fill="#fbd0b6" />
+      <path d="M155 101 C157 92 177 92 179 101 C173 97 162 97 155 101 Z" fill="#2d1e4a" />
+      {/* Legs */}
+      <rect x="152" y="108" width="40" height="22" rx="11" fill="#334155" />
+      {/* Core glow */}
+      <ellipse cx="110" cy="119" rx="28" ry="6" fill={accent} opacity="0.25" />
+      {/* Abs lines */}
+      <line x1="98" y1="110" x2="98" y2="128" stroke={accent} strokeWidth="2" opacity="0.5" />
+      <line x1="110" y1="110" x2="110" y2="128" stroke={accent} strokeWidth="2" opacity="0.5" />
+      <line x1="122" y1="110" x2="122" y2="128" stroke={accent} strokeWidth="2" opacity="0.5" />
+    </g>
+  );
+}
+
+function FlexArt({ accent = "#7c3aed" }) {
+  return (
+    <g>
+      <circle cx="110" cy="80" r="48" fill={accent} opacity="0.1" />
+      {/* Mat */}
+      <rect x="30" y="136" width="160" height="10" rx="5" fill={accent} opacity="0.25" />
+      {/* Person seated forward fold */}
+      <path d="M60 100 Q110 60 160 100" fill="none" stroke={accent} strokeWidth="3" strokeDasharray="6 4" opacity="0.5" />
+      {/* Legs extended */}
+      <rect x="55" y="118" width="110" height="20" rx="10" fill="#334155" />
+      {/* Torso hinged forward */}
+      <path d="M70 118 L110 70 L150 118" fill={accent} opacity="0.7" />
+      {/* Arms reaching */}
+      <path d="M110 70 L160 115" stroke="#fbd0b6" strokeWidth="9" strokeLinecap="round" />
+      <path d="M110 70 L60 115"  stroke="#fbd0b6" strokeWidth="9" strokeLinecap="round" />
+      {/* Head */}
+      <circle cx="110" cy="58" r="13" fill="#fbd0b6" />
+      <path d="M97 55 C100 45 120 45 123 55 C116 50 104 50 97 55 Z" fill="#2d1e4a" />
+      {/* Sparkles */}
+      <circle cx="62"  cy="62" r="3" fill={accent} opacity="0.6" />
+      <circle cx="158" cy="62" r="3" fill={accent} opacity="0.6" />
+    </g>
+  );
+}
+
+function BalanceArt({ accent = "#f59e0b" }) {
+  return (
+    <g>
+      <circle cx="110" cy="80" r="48" fill={accent} opacity="0.1" />
+      {/* Ground */}
+      <ellipse cx="110" cy="148" rx="40" ry="5" fill={accent} opacity="0.2" />
+      {/* One-leg balance person */}
+      {/* Standing leg */}
+      <path d="M110 100 L106 142" stroke="#334155" strokeWidth="11" strokeLinecap="round" />
+      {/* Raised leg back */}
+      <path d="M110 100 L130 118 L148 112" stroke="#334155" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Torso upright */}
+      <rect x="98" y="68" width="24" height="34" rx="12" fill={accent} opacity="0.85" />
+      {/* Arms out for balance */}
+      <path d="M100 78 L66 72" stroke="#fbd0b6" strokeWidth="9" strokeLinecap="round" />
+      <path d="M120 78 L154 72" stroke="#fbd0b6" strokeWidth="9" strokeLinecap="round" />
+      {/* Head */}
+      <circle cx="110" cy="54" r="13" fill="#fbd0b6" />
+      <path d="M97 51 C100 41 120 41 123 51 C116 46 104 46 97 51 Z" fill="#2d1e4a" />
+      {/* Balance lines */}
+      <path d="M62 148 L158 148" stroke={accent} strokeWidth="2" strokeDasharray="4 4" opacity="0.4" />
+    </g>
+  );
+}
+
 const artworkMap = {
+  /* Existing hand-drawn artworks */
   "Yoga Stretch": YogaArt,
   "HIIT Express": HiitArt,
-  Squat: SquatArt,
-  "Push-up": PushupArt,
-  Running: RunningArt,
+  Squat:          SquatArt,
+  "Push-up":      PushupArt,
+  Running:        RunningArt,
+};
+
+/* Category mapping for fallback artworks */
+const categoryArt = {
+  Strength:    StrengthArt,
+  Cardio:      CardioArt,
+  Core:        CoreArt,
+  Flexibility: FlexArt,
+  Balance:     BalanceArt,
+};
+
+const exerciseCategory = {
+  /* Strength */
+  Deadlift: "Strength", "Bench Press": "Strength", "Overhead Press": "Strength",
+  Lunge: "Strength", "Tricep Dip": "Strength", "Lat Pulldown": "Strength",
+  "Leg Press": "Strength", "Cable Fly": "Strength", "Incline Dumbbell Press": "Strength",
+  "Bulgarian Split Squat": "Strength", "Romanian Deadlift": "Strength",
+  "Hip Thrust": "Strength", "Face Pull": "Strength", "Skull Crusher": "Strength",
+  Curl: "Strength", Row: "Strength",
+  /* Cardio */
+  "Jump Rope": "Cardio", Cycling: "Cardio", Swimming: "Cardio",
+  "Rowing Machine": "Cardio", "Stair Climber": "Cardio", "Box Jump": "Cardio",
+  Burpee: "Cardio", "Mountain Climber": "Cardio", "Battle Ropes": "Cardio",
+  "Sprint Intervals": "Cardio",
+  /* Core */
+  Plank: "Core", Crunch: "Core", "Leg Raise": "Core", "Russian Twist": "Core",
+  "Ab Wheel Rollout": "Core", "Hollow Hold": "Core", "Bicycle Crunch": "Core",
+  "Side Plank": "Core", "Dragon Flag": "Core",
+  /* Flexibility */
+  "Foam Rolling": "Flexibility", "Hip Flexor Stretch": "Flexibility",
+  "Pigeon Pose": "Flexibility", "Child's Pose": "Flexibility",
+  "Downward Dog": "Flexibility", "Cat-Cow Stretch": "Flexibility",
+  "Seated Hamstring Stretch": "Flexibility", "Thoracic Rotation": "Flexibility",
+  "Yoga Stretch": "Flexibility",
+  /* Balance */
+  "Single-Leg Deadlift": "Balance", "Bosu Ball Squat": "Balance",
+  "Turkish Get-Up": "Balance", "Kettlebell Swing": "Balance",
+  "Bear Crawl": "Balance", "Farmers Walk": "Balance",
+  "Wall Sit": "Balance", "Broad Jump": "Balance",
 };
 
 export default function ExerciseArtwork({ name }) {
-  const Art = artworkMap[name] || YogaArt;
-  const pal = palettes[name] || palettes["Yoga Stretch"];
+  const pal    = palettes[name] || palettes["Yoga Stretch"];
   const imgSrc = generatedImages[name];
+
+  /* pick hand-drawn art first, then category fallback, then generic */
+  const HandDrawn = artworkMap[name];
+  const cat       = exerciseCategory[name];
+  const CatArt    = cat ? categoryArt[cat] : null;
 
   return (
     <div
       className="ex-art"
       style={{
-        "--ex-bg": pal.bg,
+        "--ex-bg":      pal.bg,
         "--ex-bg-dark": pal.bgDark,
-        "--ex-accent": pal.accent,
+        "--ex-accent":  pal.accent,
       }}
     >
       {imgSrc ? (
-        <img src={imgSrc} alt={`${name} cartoon illustration`} loading="lazy" />
+        <img src={imgSrc} alt={`${name} illustration`} loading="lazy" />
       ) : (
         <svg
           viewBox="0 0 220 160"
           role="img"
-          aria-label={`${name} cartoon illustration`}
+          aria-label={`${name} illustration`}
         >
-          <Art />
+          {HandDrawn ? (
+            <HandDrawn />
+          ) : CatArt ? (
+            <CatArt accent={pal.accent} />
+          ) : (
+            <YogaArt />
+          )}
         </svg>
       )}
     </div>
