@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { FitnessProvider, useFitness } from "./context/FitnessContext";
 import Dashboard from "./pages/Dashboard";
@@ -10,6 +10,7 @@ import Workouts from "./pages/Workouts";
 import WorkoutTimer from "./pages/WorkoutTimer";
 import ExerciseLibrary from "./pages/ExerciseLibrary";
 import Analytics from "./pages/Analytics";
+import DayHistory from "./pages/DayHistory";
 import Achievements from "./pages/Achievements";
 import Calculators from "./pages/Calculators";
 import Settings from "./pages/Settings";
@@ -31,6 +32,7 @@ const routes = {
   Timer: WorkoutTimer,
   Exercises: ExerciseLibrary,
   Progress: Analytics,
+  History: DayHistory,
   Awards: Achievements,
   Calculators: Calculators,
   Settings: Settings,
@@ -42,17 +44,23 @@ const routes = {
 };
 function Layout() {
   const { p, d, dark, nav, notice } = useFitness();
+  const [menu, setMenu] = useState(false);
   const Page = routes[p];
+  useEffect(() => setMenu(false), [p]);
   return (
     <main className={dark ? "dark" : ""}>
-      <Sidebar />
+      <Sidebar open={menu} />
+      <div
+        className={"nav-backdrop" + (menu ? " show" : "")}
+        onClick={() => setMenu(false)}
+      />
       <section>
-        <Navbar />{" "}
+        <Navbar onMenu={() => setMenu(true)} />{" "}
         <div key={p} className="enter">
           <Page />{" "}
         </div>
         <footer>
-          {d.demo ? "Sample data included · " : ""}Saved on this browser ·{" "}
+          Saved on this browser ·{" "}
           <button onClick={() => nav("Settings")}>Manage data</button>
         </footer>
       </section>

@@ -134,8 +134,9 @@ export default function Dashboard() {
         </div>
       </div>
       <button
-        className="on float"
+        className="float"
         title="Log workout"
+        aria-label="Log workout"
         onClick={() => add("Workouts")}
       >
         <Pen />

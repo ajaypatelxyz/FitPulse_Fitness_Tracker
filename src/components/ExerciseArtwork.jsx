@@ -1,10 +1,60 @@
 import React from "react";
-import yogaImg  from "../assets/exercises/yoga-stretch.jpg";
-import hiitImg  from "../assets/exercises/hiit-express.jpg";
-import curlImg  from "../assets/exercises/curl.jpg";
-import plankImg from "../assets/exercises/plank.jpg";
-import rowImg   from "../assets/exercises/row.jpg";
-import deadliftImg from "../assets/exercises/deadlift.png";
+import yogaImg            from "../assets/exercises/yoga-stretch.jpg";
+import hiitImg            from "../assets/exercises/hiit-express.jpg";
+import curlImg            from "../assets/exercises/curl.jpg";
+import plankImg           from "../assets/exercises/plank.jpg";
+import rowImg             from "../assets/exercises/row.jpg";
+import deadliftImg        from "../assets/exercises/deadlift.png";
+import squatImg           from "../assets/exercises/Squat.png";
+import pushupImg          from "../assets/exercises/Push-up.png";
+import runningImg         from "../assets/exercises/Running.png";
+import benchPressImg      from "../assets/exercises/Bench Press Illustration.png";
+import overheadPressImg   from "../assets/exercises/Overhead Press Achievement.png";
+import lungeImg           from "../assets/exercises/Lunge.png";
+import tricepDipImg       from "../assets/exercises/Tricep Dip.png";
+import latPulldownImg     from "../assets/exercises/Lat Pulldown.png";
+import legPressImg        from "../assets/exercises/Leg Press.png";
+import cableFlyImg        from "../assets/exercises/Cable Fly.png";
+import inclinePressImg    from "../assets/exercises/Incline Dumbell Press.png";
+import bulgarianImg       from "../assets/exercises/Bulgarian Split Squat.png";
+import romanianDeadliftImg from "../assets/exercises/Romanian DeadLift.png";
+import hipThrustImg       from "../assets/exercises/Hip Thrust.png";
+import facePullImg        from "../assets/exercises/Face Pull.png";
+import skullCrusherImg    from "../assets/exercises/Skull Crusher.png";
+import jumpRopeImg        from "../assets/exercises/Jump Rope Cartoon Illustration.png";
+import cyclingImg         from "../assets/exercises/Cycling.png";
+import swimmingImg        from "../assets/exercises/Swimming.png";
+import rowingMachineImg   from "../assets/exercises/Rowing Machine.png";
+import stairClimberImg    from "../assets/exercises/Stair Climber.png";
+import boxJumpImg         from "../assets/exercises/Box Jump.png";
+import burpeeImg          from "../assets/exercises/Burpee.png";
+import mountainClimberImg from "../assets/exercises/Mountain Climber.png";
+import battleRopesImg     from "../assets/exercises/Battle Ropes.png";
+import sprintIntervalsImg from "../assets/exercises/Sprint Intervals.png";
+import crunchImg          from "../assets/exercises/Crunch.png";
+import legRaiseImg        from "../assets/exercises/Leg Raise.png";
+import russianTwistImg    from "../assets/exercises/Russian Twist.png";
+import abWheelImg         from "../assets/exercises/Ab Wheel Rollout.png";
+import hollowHoldImg      from "../assets/exercises/Hollow Hold.png";
+import bicycleCrunchImg   from "../assets/exercises/Bicycle Crunch.png";
+import sidePlankImg       from "../assets/exercises/Side Plank.png";
+import dragonFlagImg      from "../assets/exercises/Dragon Flag.png";
+import foamRollingImg     from "../assets/exercises/Foam Rolling.png";
+import hipFlexorImg       from "../assets/exercises/Hip Flexor Stretch.png";
+import pigeonPoseImg      from "../assets/exercises/Pigeon Pose.png";
+import childsPoseImg      from "../assets/exercises/Child's Pose.png";
+import downwardDogImg     from "../assets/exercises/Downward Dog.png";
+import catCowImg          from "../assets/exercises/Cat-Cow Stretch.png";
+import seatedHamstringImg from "../assets/exercises/Seated Hamstring Stretch.png";
+import thoracicRotationImg from "../assets/exercises/Thoracic Rotation.png";
+import singleLegDeadliftImg from "../assets/exercises/Single-Leg Deadlift.png";
+import bosuSquatImg       from "../assets/exercises/Bosu Ball Squat.png";
+import turkishGetUpImg    from "../assets/exercises/Turkish Get-Up.png";
+import kettlebellSwingImg from "../assets/exercises/Kettlebell Swing.png";
+import bearCrawlImg       from "../assets/exercises/Bear Crawl.png";
+import farmersWalkImg     from "../assets/exercises/Farmers Walk.png";
+import wallSitImg         from "../assets/exercises/Wall Sit.png";
+import broadJumpImg       from "../assets/exercises/Broad Jump.png";
 
 const generatedImages = {
   "Yoga Stretch": yogaImg,
@@ -13,6 +63,56 @@ const generatedImages = {
   Plank:          plankImg,
   Row:            rowImg,
   Deadlift:       deadliftImg,
+  Squat:          squatImg,
+  "Push-up":      pushupImg,
+  Running:        runningImg,
+  "Bench Press":  benchPressImg,
+  "Overhead Press": overheadPressImg,
+  Lunge:          lungeImg,
+  "Tricep Dip":   tricepDipImg,
+  "Lat Pulldown": latPulldownImg,
+  "Leg Press":    legPressImg,
+  "Cable Fly":    cableFlyImg,
+  "Incline Dumbbell Press": inclinePressImg,
+  "Bulgarian Split Squat": bulgarianImg,
+  "Romanian Deadlift": romanianDeadliftImg,
+  "Hip Thrust":   hipThrustImg,
+  "Face Pull":    facePullImg,
+  "Skull Crusher": skullCrusherImg,
+  "Jump Rope":    jumpRopeImg,
+  Cycling:        cyclingImg,
+  Swimming:       swimmingImg,
+  "Rowing Machine": rowingMachineImg,
+  "Stair Climber": stairClimberImg,
+  "Box Jump":     boxJumpImg,
+  Burpee:         burpeeImg,
+  "Mountain Climber": mountainClimberImg,
+  "Battle Ropes": battleRopesImg,
+  "Sprint Intervals": sprintIntervalsImg,
+  Crunch:         crunchImg,
+  "Leg Raise":    legRaiseImg,
+  "Russian Twist": russianTwistImg,
+  "Ab Wheel Rollout": abWheelImg,
+  "Hollow Hold":  hollowHoldImg,
+  "Bicycle Crunch": bicycleCrunchImg,
+  "Side Plank":   sidePlankImg,
+  "Dragon Flag":  dragonFlagImg,
+  "Foam Rolling": foamRollingImg,
+  "Hip Flexor Stretch": hipFlexorImg,
+  "Pigeon Pose":  pigeonPoseImg,
+  "Child's Pose": childsPoseImg,
+  "Downward Dog": downwardDogImg,
+  "Cat-Cow Stretch": catCowImg,
+  "Seated Hamstring Stretch": seatedHamstringImg,
+  "Thoracic Rotation": thoracicRotationImg,
+  "Single-Leg Deadlift": singleLegDeadliftImg,
+  "Bosu Ball Squat": bosuSquatImg,
+  "Turkish Get-Up": turkishGetUpImg,
+  "Kettlebell Swing": kettlebellSwingImg,
+  "Bear Crawl":   bearCrawlImg,
+  "Farmers Walk": farmersWalkImg,
+  "Wall Sit":     wallSitImg,
+  "Broad Jump":   broadJumpImg,
 };
 
 const palettes = {

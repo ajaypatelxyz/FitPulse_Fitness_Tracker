@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from "react";
-import { demo, date, today } from "../assets/data";
+import { blank, today } from "../assets/data";
+
+const load = () => {
+  try {
+    const saved = JSON.parse(localStorage.fitpulse || "null");
+    if (saved && !saved.demo) return saved;
+  } catch {}
+  return { ...blank, rows: [], fav: [] };
+};
+
 export default function useTracker() {
-  const [d, set] = useState(
-      () => JSON.parse(localStorage.fitpulse || "null") || demo,
-    ),
+  const [d, set] = useState(load),
     [p, go] = useState("Home"),
     [edit, E] = useState(null),
     [q, Q] = useState(""),
