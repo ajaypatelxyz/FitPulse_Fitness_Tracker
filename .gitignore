@@ -3,20 +3,28 @@ node_modules/
 
 # Build files
 dist/
+dist-ssr/
 build/
+
+# Cache & deployment
+.vite/
+.vercel/
 
 # Environment variables
 .env
 .env.*
 !.env.example
+*.local
 
 # Log files
 *.log
 
-# Editor files
+# Editor & tool files
 .vscode/
 .idea/
+.trae-html-share-packages/
 
 # System files
 .DS_Store
 Thumbs.db
+Desktop.ini
