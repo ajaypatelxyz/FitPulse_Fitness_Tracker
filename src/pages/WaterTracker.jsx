@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { today, date } from "../assets/data";
 import LogPage from "../components/LogPage";
 import { useFitness } from "../context/FitnessContext";
+import sipitApk from "../assets/SipIt.apk?url";
 import {
   Droplets,
   Plus,
@@ -13,6 +14,7 @@ import {
   Wine,
   GlassWater,
   Waves,
+  Download,
 } from "lucide-react";
 
 const GOAL_DEFAULT = 2500;
@@ -72,6 +74,21 @@ export default function WaterTracker() {
   return (
     <LogPage>
       <div className="water-page">
+
+        {/* ── Companion app download (top-right) ────────── */}
+        <div className="water-app-card">
+          <div className="water-app-icon">💧</div>
+          <div className="water-app-info">
+            <div className="water-app-title">
+              SipIt
+              <span className="water-app-badge">Android only</span>
+            </div>
+            <p className="water-app-note">⚠️ Not available for Apple / iOS.</p>
+          </div>
+          <a className="water-app-btn" href={sipitApk} download="SipIt.apk">
+            <Download size={15} /> Download
+          </a>
+        </div>
 
         {/* ── Hero bottle card ──────────────────────────── */}
         <div className="water-hero">

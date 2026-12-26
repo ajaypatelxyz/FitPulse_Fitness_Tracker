@@ -22,6 +22,8 @@ import Reminders from "./pages/Reminders";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 import EntryForm from "./components/EntryForm";
+import Landing from "./pages/Landing";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 const routes = {
   Home: Dashboard,
   Profile: Profile,
@@ -43,10 +45,15 @@ const routes = {
   Reminders: Reminders,
 };
 function Layout() {
-  const { p, d, dark, nav, notice } = useFitness();
+  const { p, d, dark, nav, notice, patch } = useFitness();
+  const { user } = useAuth();
   const [menu, setMenu] = useState(false);
   const Page = routes[p];
   useEffect(() => setMenu(false), [p]);
+  // keep the signed-in user's name in sync with the tracker
+  useEffect(() => {
+    if (user && d.Name !== user.name) patch({ Name: user.name });
+  }, [user]);
   return (
     <main className={dark ? "dark" : ""}>
       <Sidebar open={menu} />
@@ -74,10 +81,19 @@ function Layout() {
     </main>
   );
 }
-export default function App() {
+function Root() {
+  const { user } = useAuth();
+  if (!user) return <Landing />;
   return (
     <FitnessProvider>
       <Layout />
     </FitnessProvider>
+  );
+}
+export default function App() {
+  return (
+    <AuthProvider>
+      <Root />
+    </AuthProvider>
   );
 }

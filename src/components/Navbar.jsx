@@ -1,9 +1,11 @@
 import React from "react";
-import { Sun, Moon, Menu } from "lucide-react";
+import { Sun, Moon, Menu, LogOut } from "lucide-react";
 import NavButton from "../components/NavButton";
 import { useFitness } from "../context/FitnessContext";
+import { useAuth } from "../context/AuthContext";
 export default function Navbar({ onMenu }) {
   const { d, p, patch, nav, dark } = useFitness();
+  const { logout } = useAuth();
 
   return (
     <header>
@@ -20,7 +22,7 @@ export default function Navbar({ onMenu }) {
             year: "numeric",
           })}
         </small>
-        <h2>{p === "Home" ? "Hello, " + d.Name : p}</h2>
+        <h2>{p === "Home" ? "Hello, " + (d.Name || "there") : p}</h2>
       </div>
       <div className="header-quick">
         <NavButton t="Planner" />
@@ -33,8 +35,11 @@ export default function Navbar({ onMenu }) {
         >
           {dark ? <Sun /> : <Moon />}
         </button>
+        <button title="Log out" className="logout-btn" onClick={logout}>
+          <LogOut />
+        </button>
         <button className="on" onClick={() => nav("Profile")}>
-          {d.Name[0]}
+          {(d.Name || "A")[0]}
         </button>
       </div>
     </header>

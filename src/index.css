@@ -4136,6 +4136,93 @@ form {
   color: #0ea5e9;
 }
 
+/* ── Companion app download (top-right row box) ─ */
+.water-app-card {
+  align-self: flex-end;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #ede9fe 0%, #e0f2fe 55%, #fce7f3 100%);
+  border: 1px solid #c7d2fe88;
+  border-radius: 16px;
+  padding: 10px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.water-app-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #7126ff, #38bdf8);
+  box-shadow: 0 8px 18px -8px #7126ff88;
+}
+
+.water-app-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.water-app-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1e1b3a;
+}
+
+.water-app-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.water-app-note {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.water-app-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7126ff, #9a2bff);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -10px #7126ff99;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.water-app-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -10px #7126ffcc;
+}
+
 /* Dark mode */
 .dark .water-hero {
   background: linear-gradient(135deg, #0c2233 0%, #1e1b2e 55%, #2d1a2e 100%);
@@ -4172,6 +4259,19 @@ form {
 .dark .water-tip-card {
   background: linear-gradient(135deg, #0c2233, #1e1b2e);
   border-color: #1e4976;
+}
+
+.dark .water-app-card {
+  background: linear-gradient(135deg, #1e1b2e 0%, #0c2233 55%, #2d1a2e 100%);
+  border-color: #383450;
+}
+
+.dark .water-app-title {
+  color: #f1f0f6;
+}
+
+.dark .water-app-note {
+  color: #fbbf24;
 }
 
 /* Responsive */
@@ -4281,6 +4381,12 @@ form {
 
   .water-chart-day {
     font-size: 10px;
+  }
+
+  /* Companion app box: full width, wraps if tight */
+  .water-app-card {
+    align-self: stretch;
+    flex-wrap: wrap;
   }
 }
 

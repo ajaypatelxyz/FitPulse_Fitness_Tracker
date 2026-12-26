@@ -77,7 +77,7 @@ const date = (n = 0) => {
 };
 const today = date(),
   blank = {
-    Name: "Ajay",
+    Name: "",
     Steps: 10000,
     Ml: 2500,
     Minutes: 60,
