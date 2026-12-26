@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { today } from "../assets/data";
 import {
   Activity,
@@ -18,6 +18,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { useFitness } from "../context/FitnessContext";
+import ConfirmModal from "../components/ConfirmModal";
 
 const typeIcons = {
   Workouts: Dumbbell,
@@ -41,6 +42,7 @@ const metricIcons = {
 
 export default function EntryList() {
   const { p, E, q, patch, rows, list, save, sum } = useFitness();
+  const [pendingDelete, setPendingDelete] = useState(null);
   // show only today's entries on every page; past days live in the History page
   const filtered = (p === "Progress" ? rows : list(p))
     .filter((x) => x.Date === today)
@@ -112,10 +114,7 @@ export default function EntryList() {
                   type="button"
                   className="icon-btn danger"
                   title="Delete"
-                  onClick={() =>
-                    confirm("Delete entry?") &&
-                    patch({ rows: rows.filter((x) => x.id !== r.id) })
-                  }
+                  onClick={() => setPendingDelete(r)}
                 >
                   <Trash />
                 </button>
@@ -176,6 +175,27 @@ export default function EntryList() {
           </article>
         );
       })}
+
+      <ConfirmModal
+        open={Boolean(pendingDelete)}
+        variant="danger"
+        title="Delete this entry?"
+        message="This action cannot be undone. The entry will be permanently removed from your log."
+        detail={
+          pendingDelete
+            ? `${pendingDelete.Exercise || pendingDelete.Food || pendingDelete.Message || pendingDelete.Goal || pendingDelete.type} · ${pendingDelete.Date}`
+            : ""
+        }
+        confirmLabel="Delete"
+        cancelLabel="Keep it"
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (pendingDelete) {
+            patch({ rows: rows.filter((x) => x.id !== pendingDelete.id) });
+          }
+          setPendingDelete(null);
+        }}
+      />
     </div>
   );
 }

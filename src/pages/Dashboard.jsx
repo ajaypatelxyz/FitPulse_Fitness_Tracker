@@ -4,6 +4,7 @@ import { Flame, Clock, Droplet, Pen } from "lucide-react";
 import StatCard from "../components/StatCard";
 import ProgressChart from "../components/ProgressChart";
 import { useFitness } from "../context/FitnessContext";
+import logoImg from "../assets/exercises/FitPulse Heartbeat Logo.png";
 export default function Dashboard() {
   const { d, p, days, L, list, add, nav, sum, plans } = useFitness();
   const weights = list("Body")
@@ -36,7 +37,7 @@ export default function Dashboard() {
             </button>
           </div>
           <div className="orb">
-            <strong>F.</strong>
+            <img className="orb-logo" src={logoImg} alt="FitPulse" />
           </div>
         </div>
         {["Kcal", "Workouts", "Minutes", "Steps"].map((k, i) => (

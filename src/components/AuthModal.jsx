@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { X, Mail, Lock, User, ArrowRight, Activity } from "lucide-react";
+import { X, Mail, Lock, User, ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import logoImg from "../assets/exercises/FitPulse Heartbeat Logo.png";
 
 export default function AuthModal({ mode = "signup", onClose }) {
   const { login, signup } = useAuth();
@@ -34,7 +35,7 @@ export default function AuthModal({ mode = "signup", onClose }) {
         </button>
 
         <div className="auth-brand">
-          <Activity size={20} /> FitPulse
+          <img className="auth-brand-logo" src={logoImg} alt="FitPulse" />
         </div>
 
         <div className="auth-tabs">

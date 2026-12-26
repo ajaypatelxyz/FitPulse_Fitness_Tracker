@@ -18,6 +18,7 @@ import {
   Clock,
   Heart,
   Star,
+  Smartphone,
 } from "lucide-react";
 import AuthModal from "../components/AuthModal";
 import heroImg from "../assets/exercises/FitPulse Progress in the Neon Gym.png";
@@ -144,7 +145,7 @@ function PhoneMockup({ user }) {
       <div className="lp-phone-screen">
         <div className="lp-phone-top">
           <span className="lp-phone-brand">
-            <Activity size={14} /> FitPulse
+            <img className="lp-phone-logo" src={logoImg} alt="FitPulse" />
           </span>
           <span className="lp-phone-dot" />
         </div>
@@ -176,17 +177,37 @@ function PhoneMockup({ user }) {
 
 export default function Landing() {
   const [auth, setAuth] = useState(null); // "login" | "signup" | null
+  const [comingSoon, setComingSoon] = useState(false);
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState("#home");
 
-  // scroll effects: sticky-nav state, scroll progress bar, reveal-on-scroll
+  useEffect(() => {
+    if (!comingSoon) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setComingSoon(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [comingSoon]);
+
+  // scroll effects: sticky-nav state, scroll progress bar, active link
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, y / max) : 0);
+
+      let current = "#home";
+      for (const n of NAV) {
+        const el = document.querySelector(n.href);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          current = n.href;
+        }
+      }
+      setActive(current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -217,6 +238,7 @@ export default function Landing() {
   const go = (e, href) => {
     e.preventDefault();
     setMenu(false);
+    setActive(href);
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     else window.scrollTo({ top: 0, behavior: "smooth" });
@@ -227,15 +249,15 @@ export default function Landing() {
       <div className="lp-progress" style={{ width: progress * 100 + "%" }} />
 
       {/* ── Navbar ─────────────────────────────────── */}
-      <nav className={"lp-nav" + (scrolled ? " scrolled" : "")}>
+      <nav className={"lp-nav" + (scrolled ? " scrolled" : "") + (menu ? " menu-open" : "")}>
         <div className="lp-nav-inner">
           <Logo />
           <div className="lp-links">
-            {NAV.map((n, i) => (
+            {NAV.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
-                className={"lp-link" + (i === 0 ? " active" : "")}
+                className={"lp-link" + (active === n.href ? " active" : "")}
                 onClick={(e) => go(e, n.href)}
               >
                 {n.label}
@@ -246,7 +268,7 @@ export default function Landing() {
             <button className="lp-btn ghost" onClick={() => setAuth("login")}>
               Log In
             </button>
-            <button className="lp-btn primary" onClick={() => setAuth("signup")}>
+            <button className="lp-btn primary" onClick={() => setComingSoon(true)}>
               Get the App <ArrowRight size={16} />
             </button>
           </div>
@@ -269,7 +291,7 @@ export default function Landing() {
             <button className="lp-btn ghost" onClick={() => { setMenu(false); setAuth("login"); }}>
               Log In
             </button>
-            <button className="lp-btn primary" onClick={() => { setMenu(false); setAuth("signup"); }}>
+            <button className="lp-btn primary" onClick={() => { setMenu(false); setComingSoon(true); }}>
               Get the App <ArrowRight size={16} />
             </button>
           </div>
@@ -503,7 +525,7 @@ export default function Landing() {
             Ready to build a <em className="lp-accent">stronger you</em>?
           </h2>
           <p>Create your free FitPulse account and start today.</p>
-          <button className="lp-btn primary big" onClick={() => setAuth("signup")}>
+          <button className="lp-btn primary big" onClick={() => setComingSoon(true)}>
             Get the App <ArrowRight size={18} />
           </button>
         </div>
@@ -517,6 +539,75 @@ export default function Landing() {
       </div>
 
       {auth && <AuthModal mode={auth} onClose={() => setAuth(null)} />}
+
+      {comingSoon && (
+        <div
+          className="auth-overlay cs-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cs-title"
+          onClick={() => setComingSoon(false)}
+        >
+          <div className="cs-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="cs-close"
+              aria-label="Close"
+              onClick={() => setComingSoon(false)}
+            >
+              <X size={18} />
+            </button>
+
+            <div className="cs-hero">
+              <div className="cs-glow" />
+              <div className="cs-icon">
+                <Smartphone size={30} />
+              </div>
+              <span className="cs-badge">
+                <Sparkles size={13} /> Coming Soon
+              </span>
+            </div>
+
+            <div className="cs-body">
+              <h3 id="cs-title" className="cs-title">
+                The FitPulse App is <em className="lp-accent">Almost Here</em>
+              </h3>
+              <p className="cs-text">
+                Thank you for being excited about FitPulse! We&apos;re putting
+                the finishing touches on our iOS and Android experience so you
+                can track workouts, nutrition, and progress effortlessly
+                wherever life takes you.
+              </p>
+
+              <div className="cs-platforms">
+                <span className="cs-chip">
+                  <Sparkles size={13} /> iOS · App Store
+                </span>
+                <span className="cs-chip">
+                  <Zap size={13} /> Android · Google Play
+                </span>
+              </div>
+
+              <div className="cs-actions">
+                <button
+                  className="cs-btn-primary"
+                  onClick={() => setComingSoon(false)}
+                >
+                  Got It, Can&apos;t Wait!
+                </button>
+                <button
+                  className="cs-btn-link"
+                  onClick={() => {
+                    setComingSoon(false);
+                    setAuth("signup");
+                  }}
+                >
+                  Continue on the web app <ArrowRight size={14} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

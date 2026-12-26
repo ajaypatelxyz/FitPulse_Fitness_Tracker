@@ -5,7 +5,7 @@ import { useFitness } from "../context/FitnessContext";
 
 const DELAY = 320;
 
-export default function NavButton({ t }) {
+export default function NavButton({ t, below = false }) {
   const { p, dark, nav } = useFitness();
   const I = pages[t];
   const btn = useRef(null);
@@ -21,7 +21,11 @@ export default function NavButton({ t }) {
     const el = btn.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    setPos({ left: r.right + 14, top: r.top + r.height / 2, below: false });
+    setPos(
+      below
+        ? { left: r.left + r.width / 2, top: r.bottom + 10, below: true }
+        : { left: r.right + 14, top: r.top + r.height / 2, below: false },
+    );
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setOpen(true), DELAY);
   };
