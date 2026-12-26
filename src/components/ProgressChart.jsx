@@ -7,7 +7,7 @@ export default function ProgressChart({ n, k, variant = "rows" }) {
   if (variant === "columns") {
     const items = Array.from({ length: n }, (_, i) => {
       const ds = date(-(n - 1 - i));
-      const v = sum(k, ds);
+      const v = sum(k, ds, ds);
       const dt = new Date(ds + "T12:00");
       const fullLabel = dt.toLocaleDateString("en", {
         weekday: "short",
@@ -58,7 +58,7 @@ export default function ProgressChart({ n, k, variant = "rows" }) {
   return (
     <>
       {Array.from({ length: n }, (_, i) => {
-        let v = sum(k, date(-i));
+        let v = sum(k, date(-i), date(-i));
         return (
           <div className="bar" key={i}>
             <small>

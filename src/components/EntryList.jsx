@@ -1,5 +1,5 @@
 import React from "react";
-import { date, today } from "../assets/data";
+import { today } from "../assets/data";
 import {
   Activity,
   Award,
@@ -40,14 +40,11 @@ const metricIcons = {
 };
 
 export default function EntryList() {
-  const { p, E, q, days, patch, rows, list, save, sum } = useFitness();
-  const filtered = (
-    p === "Progress"
-      ? rows.filter((x) => x.Date >= date(1 - days) && x.Date <= today)
-      : list(p)
-  ).filter((x) =>
-    JSON.stringify(x).toLowerCase().includes(q.toLowerCase()),
-  );
+  const { p, E, q, patch, rows, list, save, sum } = useFitness();
+  // show only today's entries on every page; past days live in the History page
+  const filtered = (p === "Progress" ? rows : list(p))
+    .filter((x) => x.Date === today)
+    .filter((x) => JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
 
   if (!filtered.length) {
     return (

@@ -5,14 +5,6 @@ import {
   Download,
   CalendarDays,
   CalendarX,
-  Dumbbell,
-  Footprints,
-  Droplet,
-  Moon,
-  Utensils,
-  Scale,
-  Target,
-  Bell,
 } from "lucide-react";
 import { today, date } from "../assets/data";
 import { useFitness } from "../context/FitnessContext";
@@ -46,123 +38,119 @@ const sleepHours = (r) => {
   );
 };
 
-/* per-type presentation: title + detail chips */
+/* per-type presentation: title + detail lines */
 const META = {
   Workouts: {
     label: "Workouts",
     emoji: "🏋️",
-    icon: Dumbbell,
     color: "#7c3aed",
     bg: "#f5f3ff",
     title: (r) => r.Exercise || "Workout",
-    chips: (r) => [
-      r.Minutes && ["Minutes", `${r.Minutes} min`],
-      r.Kcal && ["Calories", `${r.Kcal} kcal`],
-      r.Sets && ["Sets", r.Sets],
-      r.Reps && ["Reps", r.Reps],
-      r.Kg && ["Weight", `${r.Kg} kg`],
-      r.Notes && ["Notes", r.Notes],
+    lines: (r) => [
+      r.Minutes && { label: "Minutes", val: `${r.Minutes} min` },
+      r.Kcal && { label: "Calories", val: `${r.Kcal} kcal` },
+      r.Sets && { label: "Sets", val: r.Sets },
+      r.Reps && { label: "Reps", val: r.Reps },
+      r.Kg && { label: "Weight", val: `${r.Kg} kg` },
+      r.Notes && { label: "Notes", val: r.Notes },
     ],
   },
   Activity: {
     label: "Activity",
     emoji: "👟",
-    icon: Footprints,
     color: "#6366f1",
     bg: "#eef2ff",
-    title: (r) => (r.Steps ? `${r.Steps} steps` : "Activity"),
-    chips: (r) => [
-      r.Km && ["Distance", `${r.Km} km`],
-      r.Minutes && ["Minutes", `${r.Minutes} min`],
-      r.Kcal && ["Calories", `${r.Kcal} kcal`],
+    title: () => "Activity",
+    lines: (r) => [
+      r.Steps && { label: "Steps", val: r.Steps },
+      r.Km && { label: "Distance", val: `${r.Km} km` },
+      r.Minutes && { label: "Minutes", val: `${r.Minutes} min` },
+      r.Kcal && { label: "Calories", val: `${r.Kcal} kcal` },
     ],
   },
   Water: {
     label: "Water",
     emoji: "💧",
-    icon: Droplet,
     color: "#0ea5e9",
     bg: "#e0f2fe",
-    title: (r) => `${r.Ml} ml`,
-    chips: () => [],
+    title: () => "Water",
+    lines: (r) => [r.Ml && { label: "Water", val: `${r.Ml} ml` }],
   },
   Sleep: {
     label: "Sleep",
     emoji: "😴",
-    icon: Moon,
     color: "#8b5cf6",
     bg: "#f5f3ff",
     title: (r) => (r.Quality ? `${r.Quality} sleep` : "Sleep"),
-    chips: (r) => [
-      r.Bedtime && ["Bedtime", r.Bedtime],
-      r.Wake && ["Wake", r.Wake],
-      sleepHours(r) && ["Duration", `${sleepHours(r).toFixed(1)} h`],
+    lines: (r) => [
+      sleepHours(r) && { label: "Slept", val: `${sleepHours(r).toFixed(1)} h` },
+      r.Bedtime && { label: "Bedtime", val: r.Bedtime },
+      r.Wake && { label: "Wake", val: r.Wake },
+      r.Quality && { label: "Quality", val: r.Quality },
     ],
   },
   Meals: {
     label: "Meals",
     emoji: "🍽️",
-    icon: Utensils,
     color: "#10b981",
     bg: "#ecfdf5",
     title: (r) => r.Food || r.Meal || "Meal",
-    chips: (r) => [
-      r.Meal && ["Meal", r.Meal],
-      r.Kcal && ["Calories", `${r.Kcal} kcal`],
-      r.Protein && ["Protein", `${r.Protein} g`],
-      r.Carbs && ["Carbs", `${r.Carbs} g`],
-      r.Fat && ["Fat", `${r.Fat} g`],
-      r.Fibre && ["Fibre", `${r.Fibre} g`],
+    lines: (r) => [
+      r.Kcal && { label: "Calories", val: `${r.Kcal} kcal` },
+      r.Protein && { label: "Protein", val: `${r.Protein} g` },
+      r.Carbs && { label: "Carbs", val: `${r.Carbs} g` },
+      r.Fat && { label: "Fat", val: `${r.Fat} g` },
+      r.Fibre && { label: "Fibre", val: `${r.Fibre} g` },
     ],
   },
   Body: {
     label: "Measurements",
     emoji: "📏",
-    icon: Scale,
     color: "#f43f5e",
     bg: "#fff1f2",
-    title: (r) => (r.Kg ? `${r.Kg} kg` : "Measurement"),
-    chips: (r) => [
-      r.Waist && ["Waist", `${r.Waist} cm`],
-      r.Chest && ["Chest", `${r.Chest} cm`],
-      r.Arm && ["Arm", `${r.Arm} cm`],
-      r.Height && ["Height", `${r.Height} cm`],
+    title: () => "Measurement",
+    lines: (r) => [
+      r.Kg && { label: "Weight", val: `${r.Kg} kg` },
+      r.Waist && { label: "Waist", val: `${r.Waist} cm` },
+      r.Chest && { label: "Chest", val: `${r.Chest} cm` },
+      r.Arm && { label: "Arm", val: `${r.Arm} cm` },
+      r.Height && { label: "Height", val: `${r.Height} cm` },
     ],
   },
   Planner: {
     label: "Planner",
     emoji: "🗓️",
-    icon: CalendarDays,
     color: "#0ea5e9",
     bg: "#e0f2fe",
     title: (r) => r.Exercise || "Planned",
-    chips: (r) => [
-      r.Time && ["Time", r.Time],
-      r.Minutes && ["Minutes", `${r.Minutes} min`],
-      r.Status && ["Status", r.Status],
+    lines: (r) => [
+      r.Minutes && { label: "Minutes", val: `${r.Minutes} min` },
+      r.Time && { label: "Time", val: r.Time },
+      r.Status && { label: "Status", val: r.Status },
     ],
   },
   Goals: {
     label: "Goals",
     emoji: "🎯",
-    icon: Target,
     color: "#7c3aed",
     bg: "#f5f3ff",
     title: (r) => r.Goal || "Goal",
-    chips: (r) => [
-      r.Metric && ["Metric", r.Metric],
-      r.Target && ["Target", r.Target],
-      r.Deadline && ["Deadline", r.Deadline],
+    lines: (r, sum) => [
+      r.Target && {
+        label: "Progress",
+        val: `${sum(r.Metric, r.Date, r.Deadline)} / ${r.Target}`,
+      },
+      r.Metric && { label: "Metric", val: r.Metric },
+      r.Deadline && { label: "Deadline", val: r.Deadline },
     ],
   },
   Reminders: {
     label: "Reminders",
     emoji: "🔔",
-    icon: Bell,
     color: "#f59e0b",
     bg: "#fffbeb",
     title: (r) => r.Message || "Reminder",
-    chips: (r) => [r.Time && ["Time", r.Time]],
+    lines: (r) => [r.Time && { label: "Time", val: r.Time }],
   },
 };
 
@@ -177,6 +165,32 @@ const ORDER = [
   "Goals",
   "Reminders",
 ];
+
+/* ── circular progress ring ──────────────────────────── */
+const RING_R = 52;
+const RING_C = 2 * Math.PI * RING_R;
+
+function Ring({ value, goal, color }) {
+  const pct = goal > 0 ? Math.min(1, value / goal) : 0;
+  return (
+    <div className="dlog-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle className="dlog-ring-track" cx="60" cy="60" r={RING_R} />
+        <circle
+          className="dlog-ring-bar"
+          cx="60"
+          cy="60"
+          r={RING_R}
+          style={{
+            stroke: color,
+            strokeDasharray: RING_C,
+            strokeDashoffset: RING_C * (1 - pct),
+          }}
+        />
+      </svg>
+    </div>
+  );
+}
 
 /* ── PDF export ──────────────────────────────────────── */
 const hexToRgb = (hex) => {
@@ -339,8 +353,151 @@ function buildPdf({ jsPDF, autoTable, iso, pretty, user, summary, sections }) {
 
 /* ── component ───────────────────────────────────────── */
 export default function DayHistory() {
-  const { d, rows } = useFitness();
+  const { d, rows, sum } = useFitness();
   const [sel, setSel] = useState(date(-1)); // default to yesterday
+
+  /* daily goals each section ring is measured against */
+  const G = {
+    Minutes: d.Minutes || 60,
+    Steps: d.Steps || 10000,
+    Ml: d.Ml || 2500,
+    Kcal: 2000,
+    Sleep: 8,
+    Weight: 100,
+  };
+
+  /* per-section ring value + secondary info for the selected day */
+  const sectionStat = (type, items) => {
+    switch (type) {
+      case "Workouts": {
+        const mins = num(items, "Minutes");
+        const kcal = num(items, "Kcal");
+        const sets = num(items, "Sets");
+        return {
+          ring: {
+            value: mins,
+            goal: G.Minutes,
+            unit: "min",
+            cap: "active today",
+          },
+          info: [
+            kcal && { label: "Calories", value: `${kcal} kcal` },
+            sets && { label: "Total sets", value: sets },
+            { label: "Sessions", value: items.length },
+          ].filter(Boolean),
+        };
+      }
+      case "Activity": {
+        const steps = num(items, "Steps");
+        const km = num(items, "Km");
+        const mins = num(items, "Minutes");
+        const kcal = num(items, "Kcal");
+        return {
+          ring: {
+            value: steps,
+            goal: G.Steps,
+            unit: "steps",
+            cap: "steps today",
+          },
+          info: [
+            km && { label: "Distance", value: `${km} km` },
+            mins && { label: "Active", value: `${mins} min` },
+            kcal && { label: "Calories", value: `${kcal} kcal` },
+          ].filter(Boolean),
+        };
+      }
+      case "Water": {
+        const ml = num(items, "Ml");
+        return {
+          ring: { value: ml, goal: G.Ml, unit: "ml", cap: "water today" },
+          info: [{ label: "Entries", value: items.length }].filter(Boolean),
+        };
+      }
+      case "Sleep": {
+        const h = items.reduce((s, r) => s + sleepHours(r), 0);
+        const last = items[items.length - 1] || {};
+        return {
+          ring: {
+            value: +h.toFixed(1),
+            goal: G.Sleep,
+            unit: "h",
+            cap: "sleep today",
+          },
+          info: [
+            last.Bedtime && { label: "Bedtime", value: last.Bedtime },
+            last.Wake && { label: "Wake", value: last.Wake },
+            last.Quality && { label: "Quality", value: last.Quality },
+            { label: "Entries", value: items.length },
+          ].filter(Boolean),
+        };
+      }
+      case "Meals": {
+        const kcal = num(items, "Kcal");
+        const p = num(items, "Protein");
+        const c = num(items, "Carbs");
+        const f = num(items, "Fat");
+        const fb = num(items, "Fibre");
+        return {
+          ring: { value: kcal, goal: G.Kcal, unit: "kcal", cap: "kcal today" },
+          info: [
+            p && { label: "Protein", value: `${p} g` },
+            c && { label: "Carbs", value: `${c} g` },
+            f && { label: "Fat", value: `${f} g` },
+            fb && { label: "Fibre", value: `${fb} g` },
+          ].filter(Boolean),
+        };
+      }
+      case "Body": {
+        const last = items[items.length - 1] || {};
+        return {
+          ring: {
+            value: +last.Kg || 0,
+            goal: G.Weight,
+            unit: "kg",
+            cap: "current weight",
+          },
+          info: [
+            last.Waist && { label: "Waist", value: `${last.Waist} cm` },
+            last.Chest && { label: "Chest", value: `${last.Chest} cm` },
+            last.Arm && { label: "Arm", value: `${last.Arm} cm` },
+            last.Height && { label: "Height", value: `${last.Height} cm` },
+          ].filter(Boolean),
+        };
+      }
+      case "Planner": {
+        const mins = num(items, "Minutes");
+        const done = items.filter((r) => r.Status === "Completed").length;
+        return {
+          ring: {
+            value: mins,
+            goal: G.Minutes,
+            unit: "min",
+            cap: "planned today",
+          },
+          info: [
+            { label: "Completed", value: done },
+            { label: "Planned", value: items.length },
+          ].filter(Boolean),
+        };
+      }
+      case "Goals": {
+        const pcts = items.map((r) => {
+          const t = +r.Target || 0;
+          if (!t) return 0;
+          return Math.min(100, (sum(r.Metric, r.Date, r.Deadline) / t) * 100);
+        });
+        const avg = pcts.length
+          ? Math.round(pcts.reduce((s, x) => s + x, 0) / pcts.length)
+          : 0;
+        return {
+          ring: { value: avg, goal: 100, unit: "%", cap: "goals progress" },
+          info: [{ label: "Goals", value: items.length }].filter(Boolean),
+        };
+      }
+      default:
+        return { ring: null, info: [] };
+    }
+  };
 
   const dayRows = rows.filter((r) => r.Date === sel);
   const byType = (t) => dayRows.filter((r) => r.type === t);
@@ -429,9 +586,9 @@ export default function DayHistory() {
         color: s.color,
         rows: s.items.map((r) => ({
           title: s.title(r),
-          details: (s.chips(r) || [])
+          details: (s.lines(r, sum) || [])
             .filter(Boolean)
-            .map(([k, v]) => `${k}: ${v}`)
+            .map((b) => `${b.label}: ${b.val}`)
             .join("   ·   "),
         })),
       })),
@@ -505,7 +662,9 @@ export default function DayHistory() {
       </div>
 
       {/* ── Sections ─────────────────────────────────── */}
+      <div className="dlog-sections">
       {sections.map((sec) => {
+        const stat = sectionStat(sec.type, sec.items);
         return (
           <div className="dlog-section" key={sec.type}>
             <div className="dlog-sec-head">
@@ -515,32 +674,59 @@ export default function DayHistory() {
               <b>{sec.label}</b>
               <span className="dlog-sec-count">{sec.items.length}</span>
             </div>
-            <div className="dlog-rows">
-              {sec.items.map((r) => (
-                <div
-                  className="dlog-row"
-                  key={r.id}
-                  style={{ borderLeftColor: sec.color }}
-                >
-                  <b className="dlog-row-title">{sec.title(r)}</b>
-                  {sec.chips(r).filter(Boolean).length > 0 && (
-                    <div className="dlog-chips">
-                      {sec.chips(r)
-                        .filter(Boolean)
-                        .map(([k, v]) => (
-                          <span className="dlog-chip" key={k}>
-                            <i>{k}</i>
-                            <b>{v}</b>
-                          </span>
-                        ))}
-                    </div>
-                  )}
+
+            {stat.ring && (
+              <div className="dlog-ringbox">
+                <div className="dlog-ringwrap">
+                  <Ring
+                    value={stat.ring.value}
+                    goal={stat.ring.goal}
+                    color={sec.color}
+                  />
+                  <div className="dlog-ring-center">
+                    <b className="dlog-ring-val" style={{ color: sec.color }}>
+                      {stat.ring.value.toLocaleString()}
+                    </b>
+                    <span className="dlog-ring-cap">{stat.ring.cap}</span>
+                  </div>
                 </div>
-              ))}
+                <span className="dlog-ring-goal">
+                  Goal: {stat.ring.goal.toLocaleString()} {stat.ring.unit}
+                </span>
+                {stat.info.length > 0 && (
+                  <div className="dlog-ring-info">
+                    {stat.info.map((x) => (
+                      <span key={x.label}>
+                        <i>{x.label}</i>
+                        <b>{x.value}</b>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="dlog-rows">
+              {sec.items.map((r) => {
+                const lines = sec.lines(r, sum).filter(Boolean);
+                return (
+                  <div className="dlog-row" key={r.id}>
+                    <b className="dlog-row-title">{sec.title(r)}</b>
+                    {lines.length > 0 && (
+                      <p className="dlog-row-info">
+                        {lines
+                          .map((l) => `${l.label} ${l.val}`)
+                          .join("  ·  ")}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         );
       })}
+      </div>
 
       {/* ── Empty state ──────────────────────────────── */}
       {!hasAny && (

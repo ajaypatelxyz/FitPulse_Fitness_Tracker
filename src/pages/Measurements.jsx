@@ -348,8 +348,8 @@ export default function Measurements() {
                 <Scale size={14} /> <span>Entry history</span>
               </div>
               <div className="bdy-history-list">
-                {rows.slice(0, 5).map((r, i) => {
-                  const prev = rows[i + 1];
+                {rows.filter((r) => r.Date === today).slice(0, 5).map((r) => {
+                  const prev = rows[rows.indexOf(r) + 1];
                   const diff = prev?.Kg ? +(+r.Kg - +prev.Kg).toFixed(1) : null;
                   return (
                     <div className="bdy-history-row" key={r.id}>
@@ -368,8 +368,8 @@ export default function Measurements() {
                     </div>
                   );
                 })}
-                {!rows.length && (
-                  <p className="bdy-history-empty">No entries yet.</p>
+                {!rows.filter((r) => r.Date === today).length && (
+                  <p className="bdy-history-empty">No entries today.</p>
                 )}
               </div>
             </div>

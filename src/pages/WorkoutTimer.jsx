@@ -9,6 +9,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useFitness } from "../context/FitnessContext";
+import { today } from "../assets/data";
 
 const presets = [0, 60, 180, 300, 600, 1200];
 const fmt = (s) => new Date(1000 * Math.max(0, s)).toISOString().slice(11, 19);
@@ -24,7 +25,9 @@ export default function WorkoutTimer() {
   const display = fmt(total ? remaining : sec);
   const pct = total ? Math.min(1, sec / total) : (sec % 60) / 60;
   const done = total > 0 && sec >= total;
-  const sessions = list("Workouts").slice(0, 4);
+  const sessions = list("Workouts")
+    .filter((s) => s.Date === today)
+    .slice(0, 4);
 
   const status = running ? "Running" : done ? "Complete" : sec ? "Paused" : "Ready";
 

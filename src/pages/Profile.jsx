@@ -306,7 +306,7 @@ export default function Profile() {
           </div>
           <div className="prf-recent-list">
             {rows
-              .filter((r) => ["Workouts","Activity","Water","Sleep"].includes(r.type))
+              .filter((r) => r.Date === today && ["Workouts","Activity","Water","Sleep"].includes(r.type))
               .slice(0, 6)
               .map((r) => {
                 const TYPE_META = {
@@ -339,8 +339,8 @@ export default function Profile() {
                   </div>
                 );
               })}
-            {rows.filter((r) => ["Workouts","Activity","Water","Sleep"].includes(r.type)).length === 0 && (
-              <p className="prf-recent-empty">No activity logged yet.</p>
+            {rows.filter((r) => r.Date === today && ["Workouts","Activity","Water","Sleep"].includes(r.type)).length === 0 && (
+              <p className="prf-recent-empty">No activity logged today.</p>
             )}
           </div>
         </div>

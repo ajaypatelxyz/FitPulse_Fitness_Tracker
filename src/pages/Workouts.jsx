@@ -282,7 +282,7 @@ export default function Workouts() {
       {/* ── Entry list ──────────────────────────────── */}
       <div className="wo-list-head">
         <Dumbbell size={14} /> <span>All workouts</span>
-        <small>{totalSessions} logged</small>
+        <small>{workouts.filter((r) => r.Date === today).length} today</small>
       </div>
       <EntryList />
 

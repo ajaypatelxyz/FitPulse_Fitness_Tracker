@@ -21,7 +21,6 @@ const PERIODS = [
   { n: 1,   label: "Today"  },
   { n: 7,   label: "7 days" },
   { n: 30,  label: "30 days"},
-  { n: 365, label: "1 year" },
 ];
 
 const fmtVal = (key, raw) => {
@@ -34,17 +33,17 @@ const fmtVal = (key, raw) => {
 
 /* ── component ────────────────────────────────────────── */
 export default function Analytics() {
-  const { days, D, q, Q, rows, sum } = useFitness();
+  const { d, days, D, q, Q, rows, sum } = useFitness();
   const [activeMetric, setActiveMetric] = useState("Minutes");
 
-  const chartDays = Math.min(days, 60);
+  const chartDays = Math.min(days, 30);
   const prevFrom  = date(-(chartDays * 2 - 1));
   const prevTo    = date(-chartDays);
 
   /* build daily series for active metric */
   const series = Array.from({ length: chartDays }, (_, i) => {
     const dStr = date(-(chartDays - 1 - i));
-    return { dStr, v: sum(activeMetric, dStr) };
+    return { dStr, v: sum(activeMetric, dStr, dStr) };
   });
   const peak = Math.max(...series.map((s) => s.v), 0);
   const avg  = Math.round(series.reduce((a, s) => a + s.v, 0) / Math.max(1, chartDays));
@@ -68,11 +67,14 @@ export default function Analytics() {
   /* heatmap: last 10 weeks × 7 days */
   const heatCells = Array.from({ length: 70 }, (_, i) => {
     const dStr = date(i - 69);
-    const v    = sum(activeMetric, dStr);
+    const v    = sum(activeMetric, dStr, dStr);
     const dt   = new Date(dStr + "T12:00");
     return { dStr, v, day: dt.getDay(), isToday: dStr === today };
   });
-  const heatMax = Math.max(...heatCells.map((c) => c.v), 1);
+  /* shade each cell by how much of the daily goal was reached */
+  const heatGoal =
+    { Minutes: d.Minutes || 60, Steps: d.Steps || 10000,
+      Ml: d.Ml || 2500, Kcal: 2000, Km: 8, Workouts: 1 }[activeMetric] || 1;
 
   /* best day */
   const bestDay = series.reduce((best, s) => s.v > (best?.v || 0) ? s : best, null);
@@ -199,7 +201,8 @@ export default function Analytics() {
             </div>
             <div className="ana-heatmap">
               {heatCells.map((c, i) => {
-                const opacity = c.v > 0 ? Math.max(0.2, c.v / heatMax) : 0;
+                const ratio   = heatGoal > 0 ? c.v / heatGoal : 0;
+                const opacity = c.v > 0 ? Math.min(1, Math.max(0.18, ratio)) : 0;
                 return (
                   <div
                     key={i}
@@ -270,7 +273,7 @@ export default function Analytics() {
       {/* ── Entry list ────────────────────────────────── */}
       <div className="ana-list-head">
         <Activity size={14} /> <span>Log entries</span>
-        <small>{rows.filter((r) => r.Date >= date(1 - days)).length} in period</small>
+        <small>{rows.filter((r) => r.Date === today).length} today</small>
       </div>
       <EntryList />
 

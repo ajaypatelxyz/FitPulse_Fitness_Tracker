@@ -350,7 +350,7 @@ export default function SleepTracker() {
                 <Moon size={14} /> <span>Recent nights</span>
               </div>
               <div className="slp-log-list">
-                {history.slice().reverse().filter((h) => h.hrs > 0).slice(0, 4).map((h) => (
+                {history.filter((h) => h.isToday && h.hrs > 0).map((h) => (
                   <div className="slp-log-row" key={h.dStr}>
                     <div
                       className="slp-log-icon"
@@ -367,7 +367,7 @@ export default function SleepTracker() {
                     </div>
                   </div>
                 ))}
-                {history.filter((h) => h.hrs > 0).length === 0 && (
+                {!history.some((h) => h.isToday && h.hrs > 0) && (
                   <p className="slp-log-empty">No sleep logged yet — use the form above.</p>
                 )}
               </div>

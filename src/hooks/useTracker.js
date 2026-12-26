@@ -1,10 +1,20 @@
 import React, { useState, useEffect } from "react";
 import { blank, today } from "../assets/data";
 
+// legacy sample rows were seeded with small sequential ids (1, 2, 3 …),
+// while real entries saved by the user get `id: Date.now()` (a ms timestamp).
+const isDemoRow = (r) => Number.isInteger(r.id) && r.id < 1e12;
+
 const load = () => {
   try {
     const saved = JSON.parse(localStorage.fitpulse || "null");
-    if (saved && !saved.demo) return saved;
+    if (saved && Array.isArray(saved.rows)) {
+      // drop any leftover sample rows, keep everything the user logged
+      const rows = saved.rows.filter((r) => !isDemoRow(r));
+      // a pure legacy sample object with nothing real → start clean
+      if (saved.demo && !rows.length) return { ...blank, rows: [], fav: [] };
+      return { ...saved, demo: false, rows };
+    }
   } catch {}
   return { ...blank, rows: [], fav: [] };
 };
